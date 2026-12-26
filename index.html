@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>功夫乒乓 · Kung Fu Ping Pong</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #2b1b14;
+        font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+      }
+      #app {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      .top-hud {
+        position: absolute;
+        top: max(8px, env(safe-area-inset-top));
+        left: 8px;
+        right: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        pointer-events: none;
+        z-index: 10;
+      }
+      .top-bar {
+        width: 100%;
+        max-width: 480px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: nowrap;
+      }
+      .pill {
+        pointer-events: auto;
+        background: rgba(75, 43, 24, 0.92);
+        border: 2px solid #e7b56b;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-weight: 900;
+        font-size: 12.5px;
+        color: #fff7dc;
+        box-shadow: 0 2px 0 rgba(43, 27, 20, 0.55);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+      .icon-group {
+        display: inline-flex;
+        gap: 4px;
+        pointer-events: auto;
+      }
+      .pill-btn {
+        cursor: pointer;
+        width: 32px;
+        height: 29px;
+        padding: 0;
+        background: rgba(75, 43, 24, 0.92);
+        border: 2px solid #e7b56b;
+        color: #fff7dc;
+        font-weight: 900;
+        font-size: 11px;
+        border-radius: 999px;
+      }
+      .score-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(28, 25, 23, 0.78);
+        border: 1.5px solid #facc15;
+        border-radius: 999px;
+        padding: 3px 14px;
+        color: #fef08a;
+        font-size: 13px;
+        font-weight: 900;
+      }
+      .qi-wrap {
+        width: min(72vw, 260px);
+        height: 9px;
+        background: rgba(28, 25, 23, 0.72);
+        border: 1.5px solid #e7b56b;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .qi-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #38bdf8, #facc15, #ef4444);
+        transition: width 0.14s ease;
+      }
+      .bottom-dock {
+        position: absolute;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(96%, 420px);
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        z-index: 10;
+      }
+      .ad-row {
+        display: flex;
+        gap: 6px;
+      }
+      .ad-btn {
+        flex: 1;
+        cursor: pointer;
+        border: 2px solid #fef08a;
+        border-radius: 999px;
+        padding: 5px 6px;
+        background: linear-gradient(180deg, #f97316 0%, #c2410c 100%);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      .ad-btn.gold {
+        background: linear-gradient(180deg, #facc15 0%, #d97706 100%);
+        color: #451a03;
+      }
+      .ad-btn:disabled {
+        opacity: 0.65;
+      }
+      .upgrade-row {
+        display: flex;
+        gap: 5px;
+      }
+      .upg-btn {
+        flex: 1;
+        cursor: pointer;
+        border: 2px solid #e7b56b;
+        border-radius: 12px;
+        padding: 4px 3px;
+        background: rgba(75, 43, 24, 0.94);
+        color: #fffbeb;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1.18;
+      }
+      .upg-btn .name { font-size: 10.5px; font-weight: 900; white-space: nowrap; }
+      .upg-btn .lvl { font-size: 9.5px; color: #fde68a; }
+      .upg-btn .cost { font-size: 10.5px; font-weight: 900; color: #4ade80; }
+      .upg-btn:disabled { opacity: 0.52; }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(43, 27, 20, 0.58);
+        backdrop-filter: blur(3px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 30;
+        padding: 18px;
+      }
+      .card {
+        width: min(100%, 330px);
+        background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+        border: 3.5px solid #784824;
+        border-radius: 26px;
+        padding: 22px 18px;
+        text-align: center;
+        box-shadow: 0 10px 0 rgba(59, 31, 15, 0.5);
+      }
+      .card h1, .card h2 { margin: 0 0 8px; color: #991b1b; font-size: 26px; font-weight: 900; }
+      .card p { margin: 0 0 16px; color: #78350f; font-size: 13px; font-weight: 700; }
+      .big-btn {
+        width: 100%;
+        cursor: pointer;
+        border: 3px solid #7f1d1d;
+        border-radius: 16px;
+        padding: 12px 14px;
+        font-size: 17px;
+        font-weight: 900;
+        color: #fffbeb;
+        background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+        box-shadow: 0 4px 0 #7f1d1d;
+        margin-bottom: 9px;
+      }
+      .big-btn.gold { background: linear-gradient(180deg, #facc15 0%, #d97706 100%); border-color: #92400e; color: #451a03; box-shadow: 0 4px 0 #92400e; }
+      .big-btn.secondary { background: #fde68a; border-color: #784824; color: #451a03; font-size: 14px; padding: 9px; margin-bottom: 0; }
+      .hidden { display: none !important; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-Cyes7pWy.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <div class="top-hud">
+        <div class="top-bar">
+          <div class="pill">🪙 <span id="coins-val">0</span></div>
+          <div class="pill" id="lvl-pill">第1关 · 竹叶弟子</div>
+          <div class="icon-group">
+            <button class="pill-btn" id="btn-lang">中</button>
+            <button class="pill-btn" id="btn-sound">🔊</button>
+          </div>
+        </div>
+        <div class="score-row" id="score-row">
+          <span id="score-txt">0 : 0</span>
+        </div>
+        <div class="qi-wrap" id="qi-wrap">
+          <div class="qi-fill" id="qi-fill"></div>
+        </div>
+      </div>
+
+      <div class="bottom-dock" id="bottom-dock">
+        <div class="ad-row">
+          <button class="ad-btn" id="btn-ad-qi">📺 满气大招</button>
+          <button class="ad-btn gold" id="btn-ad-coin">📺 2× 金币</button>
+        </div>
+        <div class="upgrade-row">
+          <button class="upg-btn" id="btn-upg-power">
+            <span class="name" id="lbl-power">💪 力量</span>
+            <span class="lvl" id="lvl-power">Lv.1</span>
+            <span class="cost" id="cost-power">🪙 35</span>
+          </button>
+          <button class="upg-btn" id="btn-upg-agility">
+            <span class="name" id="lbl-agility">⚡ 敏捷</span>
+            <span class="lvl" id="lvl-agility">Lv.1</span>
+            <span class="cost" id="cost-agility">🪙 40</span>
+          </button>
+          <button class="upg-btn" id="btn-upg-qi">
+            <span class="name" id="lbl-qi">🔥 气功</span>
+            <span class="lvl" id="lvl-qi">Lv.1</span>
+            <span class="cost" id="cost-qi">🪙 45</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay-title">
+        <div class="card">
+          <div style="font-size:52px;margin-bottom:4px;">🏓🔥</div>
+          <h1 id="title-text">功夫乒乓</h1>
+          <p id="subtitle-text">出拳 · 飞踢 · 气功扣杀！</p>
+          <button class="big-btn" id="btn-play">开始对决</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="overlay-win">
+        <div class="card">
+          <div style="font-size:52px;margin-bottom:4px;">🏆✨</div>
+          <h2 id="win-title">大获全胜！</h2>
+          <p id="win-sub">+45 🪙</p>
+          <button class="big-btn gold" id="btn-next">挑战下一关</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="overlay-lose">
+        <div class="card">
+          <div style="font-size:52px;margin-bottom:4px;">😵💥</div>
+          <h2 id="lose-title">惜败一局</h2>
+          <p id="lose-sub">看广告满气复活，再来翻盘！</p>
+          <button class="big-btn gold" id="btn-revive">📺 看广告复活</button>
+          <button class="big-btn secondary" id="btn-retry">再来一局</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="overlay-ad">
+        <div class="card">
+          <div style="font-size:44px;margin-bottom:6px;">📺</div>
+          <h2 id="ad-title">激励视频演示 (IAA)</h2>
+          <p id="ad-sub">正式版接入微信/抖音广告</p>
+          <p style="font-size:20px;color:#b45309;margin-bottom:0;" id="ad-countdown">2 s</p>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
