@@ -141,8 +141,9 @@
         box-shadow: 0 3px 0 rgba(2, 6, 23, 0.7);
       }
       .move-btn:active { transform: translateY(2px); }
-      .move-btn.kick { border-color: #e879f9; color: #f5d0fe; }
-      .move-btn.palm { border-color: #38bdf8; color: #bae6fd; }
+      .move-btn.punch { border-color: #ef4444; color: #fecaca; background: rgba(127, 29, 29, 0.85); }
+      .move-btn.kick { border-color: #e879f9; color: #f5d0fe; background: rgba(112, 26, 117, 0.85); }
+      .move-btn.palm { border-color: #38bdf8; color: #bae6fd; background: rgba(12, 74, 110, 0.85); }
       .move-btn.dragon {
         border-color: #facc15;
         background: linear-gradient(180deg, #f97316 0%, #b91c1c 100%);
@@ -284,7 +285,7 @@
       }
       .hidden { display: none !important; }
     </style>
-    <script type="module" crossorigin src="./assets/index-B9RJ-2BA.js"></script>
+    <script type="module" crossorigin src="./assets/index-DM-ApfrO.js"></script>
   </head>
   <body>
     <div id="app">
@@ -309,7 +310,7 @@
 
       <div class="bottom-dock" id="bottom-dock">
         <div class="move-pad" id="move-pad">
-          <button class="move-btn" id="btn-move-punch">👊 拳</button>
+          <button class="move-btn punch" id="btn-move-punch">👊 拳</button>
           <button class="move-btn kick" id="btn-move-kick">🦶 脚</button>
           <button class="move-btn palm" id="btn-move-palm">✋ 掌</button>
           <button class="move-btn dragon" id="btn-move-dragon" disabled>🐉 龙</button>
