@@ -252,7 +252,7 @@
       }
       .hidden { display: none !important; }
     </style>
-    <script type="module" crossorigin src="./assets/index-CX7kPCEc.js"></script>
+    <script type="module" crossorigin src="./assets/index-5LQcg1BS.js"></script>
   </head>
   <body>
     <div id="app">
@@ -306,18 +306,23 @@
           <p id="subtitle-text">定制你的武林高手 · 出拳飞踢气功扣杀</p>
 
           <div class="creator-row" id="species-row">
-            <button class="chip" data-species="monkey">🐵 猴</button>
-            <button class="chip" data-species="tiger">🐯 虎</button>
-            <button class="chip" data-species="fox">🦊 狐</button>
-            <button class="chip" data-species="panda">🐼 熊猫</button>
-            <button class="chip" data-species="monk">🥋 僧</button>
+            <button class="chip" data-species="monkey" style="display:inline-flex;align-items:center;gap:5px;"><img src="./assets/hero_monkey.webp" alt="" style="width:26px;height:26px;object-fit:contain;" />猴</button>
+            <button class="chip" data-species="tiger" style="display:inline-flex;align-items:center;gap:5px;"><img src="./assets/hero_tiger.webp" alt="" style="width:26px;height:26px;object-fit:contain;" />虎</button>
+            <button class="chip" data-species="fox" style="display:inline-flex;align-items:center;gap:5px;"><img src="./assets/hero_fox.webp" alt="" style="width:26px;height:26px;object-fit:contain;" />狐</button>
           </div>
           <div class="creator-row" id="robe-row">
-            <button class="swatch" data-robe="#EF4444" style="background:#ef4444"></button>
-            <button class="swatch" data-robe="#0EA5E9" style="background:#0ea5e9"></button>
-            <button class="swatch" data-robe="#10B981" style="background:#10b981"></button>
-            <button class="swatch" data-robe="#A855F7" style="background:#a855f7"></button>
-            <button class="swatch" data-robe="#F59E0B" style="background:#f59e0b"></button>
+            <button class="swatch" data-robe="#EF4444" style="background:#ef4444" title="Fire"></button>
+            <button class="swatch" data-robe="#0EA5E9" style="background:#0ea5e9" title="Cyan"></button>
+            <button class="swatch" data-robe="#10B981" style="background:#10b981" title="Jade"></button>
+            <button class="swatch" data-robe="#A855F7" style="background:#a855f7" title="Violet"></button>
+            <button class="swatch" data-robe="#F59E0B" style="background:#f59e0b" title="Gold"></button>
+          </div>
+          <div class="creator-row" id="aura-row">
+            <button class="swatch" data-aura="#38BDF8" style="background:#38bdf8;width:20px;height:20px;"></button>
+            <button class="swatch" data-aura="#FACC15" style="background:#facc15;width:20px;height:20px;"></button>
+            <button class="swatch" data-aura="#E879F9" style="background:#e879f9;width:20px;height:20px;"></button>
+            <button class="swatch" data-aura="#4ADE80" style="background:#4ade80;width:20px;height:20px;"></button>
+            <button class="swatch" data-aura="#FB7185" style="background:#fb7185;width:20px;height:20px;"></button>
           </div>
 
           <button class="big-btn" id="btn-play">开始对决</button>
